@@ -1,23 +1,22 @@
-import logo from './logo.svg';
 import './App.css';
+import Sidebar from './components/Sidebar';
+import Header from './components/Header';
+import SummaryCards from './components/SummaryCards';
+import TabsList from './components/TabsList';
+import DataTable from './components/DataTable';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-root">
+      <Sidebar />
+      <main className="main-area">
+        <Header />
+        <SummaryCards />
+        <TabsList />
+        <div className="table-wrapper">
+          <DataTable />
+        </div>
+      </main>
     </div>
   );
 }
