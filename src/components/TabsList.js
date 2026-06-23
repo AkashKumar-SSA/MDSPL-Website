@@ -1,23 +1,14 @@
-import React from 'react';
-import '../App.css';
-
-const tabs = [
-  'All',
-  'Dealers',
-  'Partners',
-  'Collaborators',
-  'Pending',
-  'Active',
-  'Archived',
-  'Custom',
-];
-
-export default function TabsList() {
+export default function TabsList({ activeTab, onSelect, tabs }) {
   return (
     <div className="tabs-list">
-      {tabs.map((t, i) => (
-        <button key={i} className={`tab ${i === 0 ? 'active' : ''}`}>
-          {t}
+      {tabs.map((tab) => (
+        <button
+          key={tab}
+          className={`tab ${activeTab === tab ? 'active' : ''}`}
+          onClick={() => onSelect(tab)}
+          type="button"
+        >
+          {tab}
         </button>
       ))}
     </div>

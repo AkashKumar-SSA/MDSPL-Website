@@ -1,22 +1,49 @@
+import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import Sidebar from './components/Sidebar';
-import Header from './components/Header';
-import SummaryCards from './components/SummaryCards';
-import TabsList from './components/TabsList';
-import DataTable from './components/DataTable';
+import EntityPage from './components/EntityPage';
+import { menuItems, pageConfigs } from './data/mockData';
+
+function routeFromHash() {
+  const route = window.location.hash.replace('#/', '').replace('#', '');
+  return pageConfigs[route] ? route : 'dashboard';
+}
 
 function App() {
+  const [activePageId, setActivePageId] = useState(routeFromHash);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  useEffect(() => {
+    const handleHashChange = () => setActivePageId(routeFromHash());
+    window.addEventListener('hashchange', handleHashChange);
+
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#/dashboard');
+    }
+
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const activePage = useMemo(
+    () => pageConfigs[activePageId] || pageConfigs.dashboard,
+    [activePageId]
+  );
+
+  const navigateTo = (pageId) => {
+    window.location.hash = `/${pageId}`;
+    setActivePageId(pageId);
+  };
+
   return (
-    <div className="app-root">
-      <Sidebar />
-      <main className="main-area">
-        <Header />
-        <SummaryCards />
-        <TabsList />
-        <div className="table-wrapper">
-          <DataTable />
-        </div>
-      </main>
+    <div className={`mgdh-shell ${isSidebarCollapsed ? 'is-sidebar-collapsed' : ''}`}>
+      <Sidebar
+        activePageId={activePageId}
+        collapsed={isSidebarCollapsed}
+        items={menuItems}
+        onNavigate={navigateTo}
+        onToggle={() => setIsSidebarCollapsed((value) => !value)}
+      />
+      <EntityPage page={activePage} />
     </div>
   );
 }
