@@ -3,6 +3,7 @@ import './App.css';
 import Sidebar from './components/Sidebar';
 import EntityPage from './components/EntityPage';
 import DashboardPage from './pages/DashboardPage';
+import CashOrderPage from './pages/CashOrderPage';
 import { menuItems, pageConfigs } from './data/mockData';
 
 function routeFromHash() {
@@ -46,6 +47,8 @@ function App() {
       />
       {activePageId === 'dashboard' ? (
         <DashboardPage page={activePage} />
+      ) : activePageId === 'cash-order' ? (
+        <CashOrderPage page={activePage} />
       ) : (
         <EntityPage page={activePage} />
       )}

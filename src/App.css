@@ -810,32 +810,46 @@
   outline: 0;
 }
 
-.empty-state {
-  align-items: center;
-  color: var(--slate-500);
-  display: flex;
-  font-size: 14px;
-  height: 180px;
-  justify-content: center;
-}
+  .cell-with-note {
+    display: grid;
+    gap: 4px;
+  }
 
-.pagination-bar {
-  align-items: center;
-  border-top: 1px solid var(--slate-200);
-  display: flex;
-  height: 56px;
-  justify-content: space-between;
-  padding: 8px 12px;
-}
+  .cell-main {
+    font-weight: 600;
+    color: var(--slate-950);
+  }
 
-.rows-select {
-  align-items: center;
-  color: var(--slate-600);
-  display: flex;
-  font-size: 14px;
-  gap: 8px;
-  line-height: 20px;
-}
+  .cell-note {
+    color: var(--slate-500);
+    font-size: 12px;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag-chip {
+    background: var(--slate-100);
+    border-radius: 999px;
+    color: var(--slate-700);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 4px 8px;
+    text-transform: uppercase;
+  }
+
+  .rows-select {
+    align-items: center;
+    color: var(--slate-600);
+    display: flex;
+    font-size: 14px;
+    gap: 8px;
+    line-height: 20px;
+  }
 
 .rows-select select {
   appearance: none;

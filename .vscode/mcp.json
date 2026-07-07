@@ -3,6 +3,14 @@
 		"my-mcp-server-342dc6e6": {
 			"url": "https://mcp.figma.com/mcp",
 			"type": "http"
+		},
+		"Figma": {
+			"url": "https://mcp.figma.com/mcp",
+			"type": "http"
+		},
+		"my-mcp-server-eed54d6b": {
+			"url": "https://mcp.figma.com/mcp",
+			"type": "http"
 		}
 	},
 	"inputs": []

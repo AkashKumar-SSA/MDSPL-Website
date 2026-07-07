@@ -18,9 +18,77 @@ function Cell({ column, row }) {
 
   if (column.key === 'actions') {
     return (
-      <button className="row-action" type="button" aria-label={`Open ${row.name} actions`}>
+      <button className="row-action" type="button" aria-label={`Open ${row.order} actions`}>
         <span className="more-icon" aria-hidden="true" />
       </button>
+    );
+  }
+
+  if (column.key === 'order') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.order}</div>
+        {row.orderSub && <div className="cell-note">{row.orderSub}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'date') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.date}</div>
+        {row.time && <div className="cell-note">{row.time}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'cpCode') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.cpCode}</div>
+        {row.cpCodeSub && <div className="cell-note">{row.cpCodeSub}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'vehicle') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.vehicle}</div>
+        {row.vehicleSub && <div className="cell-note">{row.vehicleSub}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'quantity') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.quantity}</div>
+        {row.quantitySub && <div className="cell-note">{row.quantitySub}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'store') {
+    return (
+      <div className="cell-with-note">
+        <div className="cell-main">{row.store}</div>
+        {row.storeSub && <div className="cell-note">{row.storeSub}</div>}
+      </div>
+    );
+  }
+
+  if (column.key === 'tags') {
+    return (
+      <div className="tag-list">
+        {Array.isArray(row.tags)
+          ? row.tags.map((tag) => (
+              <span key={tag} className="tag-chip">
+                {tag}
+              </span>
+            ))
+          : row.tags}
+      </div>
     );
   }
 
@@ -53,7 +121,7 @@ export default function DataTable({ columns, rows, title }) {
 
           <div className="table-body">
             {visibleRows.map((row) => (
-              <div className="tr" key={`${row.reference}-${row.serial}`} role="row">
+              <div className="tr" key={row.reference || row.order || row.serial} role="row">
                 {columns.map((column) => (
                   <div className="td" key={column.key} role="cell">
                     <Cell column={column} row={row} />
