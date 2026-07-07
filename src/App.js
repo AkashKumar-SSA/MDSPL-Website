@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import Sidebar from './components/Sidebar';
 import EntityPage from './components/EntityPage';
+import DashboardPage from './pages/DashboardPage';
 import { menuItems, pageConfigs } from './data/mockData';
 
 function routeFromHash() {
@@ -43,7 +44,11 @@ function App() {
         onNavigate={navigateTo}
         onToggle={() => setIsSidebarCollapsed((value) => !value)}
       />
-      <EntityPage page={activePage} />
+      {activePageId === 'dashboard' ? (
+        <DashboardPage page={activePage} />
+      ) : (
+        <EntityPage page={activePage} />
+      )}
     </div>
   );
 }
